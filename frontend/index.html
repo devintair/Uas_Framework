@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<!--[if IE 8]> 	<html class="no-js lt-ie9" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+  <!--<![endif]-->
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="shortcut icon" href="images/icon.png">
+    <title>Medicare - Homepage</title>
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400italic,400,700" rel="stylesheet"type="text/css"/>
+    <!-- Smallipop CSS - Tooltips -->
+    <link rel="stylesheet" href="plugins/smallipop/css/contrib/animate.min.css" type="text/css" media="all" title="Screen"/>
+    <link rel="stylesheet" href="plugins/smallipop/css/jquery.smallipop.css" type="text/css" media="all" title="Screen"/>
+    <!-- Default CSS -->
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/foundation.css" />
+    <link rel="stylesheet" href="css/fgx-foundation.css" />
+    <!--[if IE 8]>
+      <link rel="stylesheet" href="css/ie8-grid-foundation-4.css" />
+    <![endif]-->
+
+    <!-- Font Awesome - Retina Icons -->
+    <link
+      rel="stylesheet"
+      href="plugins/fontawesome/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="css/nivo-slider.css" />
+    <link rel="stylesheet" href="css/themes/default/default.css" />
+    <link rel="stylesheet" href="css/datepicker/metallic.css" />
+    <!-- Google Fonts -->
+    <link
+      href="http://fonts.googleapis.com/css?family=Open+Sans:400,700"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Included JS Files -->
+    <script src="js/vendor/jquery.js"></script>
+    <script src="js/vendor/custom.modernizr.js"></script>
+
+    <!-- Authentication Guard -->
+    <script>
+      // Wait for DOM and check authentication
+      window.addEventListener("DOMContentLoaded", function () {
+        var token = sessionStorage.getItem("authToken");
+        if (!token || token === "" || token === "null") {
+          window.location.replace("login.html");
+        }
+      });
+    </script>
+
+    <!-- Enhanced UI Styles -->
+    <style>
+      /* Card enhancements */
+      .card {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #007bff 0%, #00d4ff 100%);
+      }
+
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18) !important;
+      }
+
+      /* Form styling improvements */
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      input[type="text"],
+      input[type="date"],
+      input[type="time"],
+      select,
+      textarea {
+        transition: all 0.3s ease;
+        font-family: "Open Sans", sans-serif;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        transform: translateY(-1px);
+      }
+
+      /* Button enhancements */
+      .button.radius,
+      input[type="submit"] {
+        transition: all 0.3s ease;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .button.radius:hover,
+      input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 123, 255, 0.3);
+      }
+
+      .button.radius:active,
+      input[type="submit"]:active {
+        transform: translateY(0);
+      }
+
+      /* Table enhancements */
+      table {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      thead th {
+        background: linear-gradient(
+          135deg,
+          #eef3ff 0%,
+          #dce7ff 100%
+        ) !important;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      tbody tr {
+        transition: all 0.2s ease;
+      }
+
+      tbody tr:hover {
+        background: #e8f0ff !important;
+        transform: scale(1.01);
+      }
+
+      .action-btn {
+        transition: all 0.2s ease;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-edit:hover {
+        background: #0056b3 !important;
+      }
+
+      .btn-delete:hover {
+        background: #c82333 !important;
+      }
+
+      /* Loading animation */
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .loading {
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+
+      /* Success animation */
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      tbody tr {
+        animation: slideInUp 0.3s ease-out;
+      }
+
+      /* Form section headers */
+      .card h3 {
+        position: relative;
+        padding-bottom: 15px;
+      }
+
+      .card h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: linear-gradient(90deg, #007bff, #00d4ff);
+        border-radius: 2px;
+      }
+
+      /* Pagination improvements */
+      #pagination button {
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      #pagination button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+      }
+
+      #pagination button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      /* Status badges */
+      .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .status-scheduled {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .status-completed {
+        background: #d1ecf1;
+        color: #0c5460;
+      }
+
+      .status-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+      }
+
+      /* Responsive improvements */
+      @media (max-width: 768px) {
+        .card {
+          padding: 30px 20px !important;
+          margin: 30px 15px !important;
+        }
+
+        table {
+          font-size: 14px;
+        }
+
+        .action-btn {
+          padding: 4px 8px;
+          font-size: 12px;
+        }
+      }
+
+      /* Form loading state */
+      .form-loading {
+        position: relative;
+        pointer-events: none;
+        opacity: 0.6;
+      }
+
+      .form-loading::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #007bff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Paksa tinggi slider */
+      .slider-wrapper,
+      #slider,
+      #slider img,
+      .nivoSlider {
+        height: 600px !important; /* bebas ubah: 350 / 420 / 500 */
+      }
+
+      /* Pastikan gambar memenuhi container */
+      #slider img {
+        width: 100% !important;
+        object-fit: cover !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Begin Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Main Navigation -->
+      <header class="row main-navigation">
+        <div class="large-3 columns">
+          <a href="index.html" id="logo"><img src="images/logo.png" alt="Medico Logo"/></a>
+        </div>
+        <div class="large-9 columns">
+          <nav class="top-bar">
+            <ul class="title-area">
+              <!-- Title Area -->
+              <li class="name"></li>
+              <!-- Remove the class "menu-icon" to get rid of menu icon. Take out "Menu" to just have icon alone -->
+              <li class="toggle-topbar menu-icon">
+                <a href="#"><span>Main Menu</span></a>
+              </li>
+            </ul>
+
+            <section class="top-bar-section">
+              <!-- Left Nav Section -->
+              <ul class="right">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li class="has-dropdown">
+                  <a href="#">Pasien</a>
+                  <ul class="dropdown">
+                    <li><a href="#add-pasien">Add Pasien</a></li>
+                    <li><a href="#list-pasien">List Pasien</a></li>
+                  </ul>
+                </li>
+                <li><a href="#add-janji">Buat Janji Temu</a></li>
+                <li><a href="#list-janji">Janji Temu Dokter</a></li>
+                <li>
+                  <a href="#"onclick="logout(); return false;"style="color: #ff4444">Logout</a>
+                </li>
+              </ul>
+              <!-- End Left Nav Section -->
+            </section>
+          </nav>
+        </div>
+      </header>
+      <!-- Start Main Slider -->
+    </div>
+
+    <div class="slider-wrapper theme-default">
+      <div id="slider" class="nivoSlider">
+        <img src="images/slide1.png" alt="" title="#caption1" />
+        <img src="images/slide2.png" alt="" title="#caption2" />
+        <img src="images/slide3.png" alt="" title="#caption3" />
+      </div>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+    <!-- End Main Slider -->
+    <!-- Appointment Card -->
+    <!-- Form Tambah Pasien -->
+    <div
+      id="add-pasien"
+      class="card"
+      style="
+        background: #ffffff;
+        padding: 60px;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        margin: 50px auto;
+        width: 100%;
+        max-width: 1200px;
+      "
+    >
+      <h3 class="center" style="font-weight: 700; font-size: 28px; margin-bottom: 30px">
+        <i class="icon-user" style="margin-right: 10px; color: #007bff"></i>
+        Tambah Pasien
+      </h3>
+
+      <style>
+        /* Style khusus hanya untuk form Tambah Pasien */
+        #add-pasien input,
+        #add-pasien select {
+          width: 100%;
+          height: 58px; /* height seragam */
+          font-size: 18px;
+          padding: 18px;
+          border-radius: 12px;
+          border: 1px solid #ccc;
+          margin-bottom: 18px;
+          box-sizing: border-box;
+        }
+
+        #add-pasien select {
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          background-position: right 15px center;
+          background-repeat: no-repeat;
+        }
+      </style>
+
+      <form method="POST" action="javascript:void(0);">
+        <div class="row">
+          <div class="large-6 columns">
+            <input type="text" name="nama" placeholder="Nama Lengkap" required/>
+            <select name="jenis_kelamin" required>
+              <option value="" disabled selected hidden>Jenis Kelamin</option>
+              <option value="L">Laki - Laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </div>
+
+          <div class="large-6 columns">
+            <input type="date" name="tanggal" placeholder="Tanggal Lahir (DD-MM-YYYY)" required/>
+            <input type="text" name="telepon" placeholder="No Telepon" required/>
+          </div>
+
+          <div class="large-12 columns">
+            <input type="text" name="alamat" placeholder="Alamat" required />
+          </div>
+
+          <div class="large-3 columns">
+            <input type="submit" class="blue button radius" value="Tambah Pasien"/>
+          </div>
+        </div>
+      </form>
+    </div>
+    <!-- Tabel Daftar Pasien -->
+    <div
+      class="card"
+      style="
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        margin: 50px auto;
+        width: 100%;
+        max-width: 1200px;
+      "
+      id="list-pasien"
+    >
+      <h3 style="margin-bottom: 25px; font-weight: 700; text-align: center">
+        <i class="icon-group" style="margin-right: 10px; color: #007bff"></i>
+        Daftar Pasien
+      </h3>
+
+      <style>
+        #list-pasien .table-container {
+          width: 100%;
+          overflow-x: auto;
+        }
+
+        #list-pasien table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 16px;
+          border-radius: 12px;
+          overflow: hidden;
+        }
+
+        #list-pasien thead th {
+          background: #eef3ff;
+          padding: 14px;
+          text-align: left;
+          font-weight: 700;
+          cursor: pointer;
+          border-bottom: 2px solid #d0d7e6;
+        }
+
+        #list-pasien tbody tr:nth-child(even) {
+          background: #f9f9f9;
+        }
+
+        #list-pasien tbody tr:nth-child(odd) {
+          background: #ffffff;
+        }
+
+        #list-pasien tbody tr:hover {
+          background: #e8f0ff;
+        }
+
+        #list-pasien tbody td {
+          padding: 14px;
+          border-bottom: 1px solid #e5e5e5;
+        }
+
+        #list-pasien .action-btn {
+          display: inline-block;
+          padding: 6px 12px;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: bold;
+          cursor: pointer;
+          color: #fff;
+          text-decoration: none;
+        }
+
+        .btn-edit {
+          background: #007bff;
+        }
+        .btn-delete {
+          background: #e63946;
+        }
+
+        /* Pagination */
+        #pagination {
+          margin-top: 20px;
+          text-align: center;
+        }
+
+        #pagination button {
+          padding: 10px 16px;
+          margin: 0 5px;
+          border: none;
+          background: #007bff;
+          color: white;
+          font-weight: bold;
+          border-radius: 8px;
+          cursor: pointer;
+        }
+
+        #pagination button:disabled {
+          background: #cccccc;
+          cursor: not-allowed;
+        }
+      </style>
+
+      <!-- TABLE WRAPPER -->
+      <div class="table-container">
+        <table id="pasienTable">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">Nama</th>
+              <th onclick="sortTable(1)">Jenis Kelamin</th>
+              <th onclick="sortTable(2)">Tanggal Lahir</th>
+              <th onclick="sortTable(3)">No Telepon</th>
+              <th onclick="sortTable(4)">Alamat</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody">
+            <!-- Patient data will be loaded from API -->
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 20px">
+                Memuat data pasien...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div id="pagination">
+        <button id="prevBtn" onclick="prevPage()">Prev</button>
+        <button id="nextBtn" onclick="nextPage()">Next</button>
+      </div>
+    </div>
+
+    <!-- Tambah Janji Temu -->
+
+    <div
+      id="add-janji"
+      class="card"
+      style="
+        background: #ffffff;
+        padding: 60px;
+        border-radius: 16px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        margin: 50px auto;
+        width: 100%;
+        max-width: 1200px;
+      "
+    >
+      <h3
+        class="center"
+        style="font-weight: 700; font-size: 28px; margin-bottom: 30px"
+      >
+        <i class="icon-calendar" style="margin-right: 10px; color: #007bff"></i>
+        Buat Janji Temu Dokter
+      </h3>
+
+      <style>
+        /* Style khusus hanya untuk form Tambah Janji */
+        #add-janji input,
+        #add-janji select {
+          width: 100%;
+          height: 58px; /* height seragam */
+          font-size: 18px;
+          padding: 18px;
+          border-radius: 12px;
+          border: 1px solid #ccc;
+          margin-bottom: 18px;
+          box-sizing: border-box;
+        }
+
+        #add-janji select {
+          appearance: none;
+          -webkit-appearance: none;
+          -moz-appearance: none;
+          background-position: right 15px center;
+          background-repeat: no-repeat;
+        }
+      </style>
+
+      <form method="POST" action="javascript:void(0);">
+        <div class="row">
+          <div class="large-6 columns">
+            <select name="pilih_pasien" required>
+              <option value="" disabled selected hidden>Pilih Pasien</option>
+              <!-- Will be populated by API -->
+            </select>
+            <input type="text" name="nama_dokter" placeholder="Nama Dokter" required/>
+            <select name="status" required>
+              <option value="" disabled selected hidden>Pilih Status</option>
+              <option value="Terjadwal">Terjadwal</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Dibatalkan">Dibatalkan</option>
+            </select>
+          </div>
+
+          <div class="large-6 columns">
+            <input type="date" name="tanggal" placeholder="Tanggal" required />
+            <input type="text" id="waktu-input" name="waktu" placeholder="Jam Janji (HH:MM)" maxlength="5" required/>
+          </div>
+
+          <div class="large-6 columns">
+            <textarea
+              name="notes"
+              placeholder="Catatan (opsional)"
+              rows="3"
+              style="
+                width: 100%;
+                height: 120px;
+                padding: 18px;
+                border-radius: 12px;
+                border: 1px solid #ccc;
+                font-size: 18px;
+                resize: vertical;
+                box-sizing: border-box;
+              "
+            ></textarea>
+          </div>
+
+          <div class="large-3 columns">
+            <input type="submit" class="blue button radius" value="Tambah Janji"/>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tabel Daftar Janji Temu -->
+    <div
+      class="card"
+      style="
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        margin: 50px auto;
+        width: 100%;
+        max-width: 1200px;
+      "
+      id="list-janji"
+    >
+      <h3 style="margin-bottom: 25px; font-weight: 700; text-align: center">
+        <i class="icon-calendar" style="margin-right: 10px; color: #007bff"></i>
+        Daftar Janji Temu
+      </h3>
+
+      <style>
+        #list-janji .table-container {
+          width: 100%;
+          overflow-x: auto;
+        }
+
+        #list-janji table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 16px;
+          border-radius: 12px;
+          overflow: hidden;
+        }
+
+        #list-janji thead th {
+          background: #eef3ff;
+          padding: 14px;
+          text-align: left;
+          font-weight: 700;
+          cursor: pointer;
+          border-bottom: 2px solid #d0d7e6;
+        }
+
+        #list-janji tbody tr:nth-child(even) {
+          background: #f9f9f9;
+        }
+
+        #list-janji tbody tr:nth-child(odd) {
+          background: #ffffff;
+        }
+
+        #list-janji tbody tr:hover {
+          background: #e8f0ff;
+        }
+
+        #list-janji tbody td {
+          padding: 14px;
+          border-bottom: 1px solid #e5e5e5;
+        }
+
+        #list-janji .action-btn {
+          display: inline-block;
+          padding: 6px 12px;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: bold;
+          cursor: pointer;
+          color: #fff;
+          text-decoration: none;
+        }
+
+        .btn-edit {
+          background: #007bff;
+        }
+        .btn-delete {
+          background: #e63946;
+        }
+
+        /* Pagination */
+        #pagination {
+          margin-top: 20px;
+          text-align: center;
+        }
+
+        #pagination button {
+          padding: 10px 16px;
+          margin: 0 5px;
+          border: none;
+          background: #007bff;
+          color: white;
+          font-weight: bold;
+          border-radius: 8px;
+          cursor: pointer;
+        }
+
+        #pagination button:disabled {
+          background: #cccccc;
+          cursor: not-allowed;
+        }
+      </style>
+
+      <!-- TABLE WRAPPER -->
+      <div class="table-container">
+        <table id="janjiTable">
+          <thead>
+            <tr>
+              <th onclick="sortTable(0)">Nama Pasien</th>
+              <th onclick="sortTable(1)">Dokter</th>
+              <th onclick="sortTable(2)">Tanggal Janji</th>
+              <th onclick="sortTable(3)">Waktu Janji</th>
+              <th onclick="sortTable(4)">Status</th>
+              <th onclick="sortTable(4)">Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody">
+            <!-- Appointment data will be loaded from API -->
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 20px">
+                Memuat data janji temu...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div id="pagination">
+        <button id="prevBtn" onclick="prevPage()">Prev</button>
+        <button id="nextBtn" onclick="nextPage()">Next</button>
+      </div>
+    </div>
+
+    <footer class="footer_wrapper">
+      <div class="row footer-part">
+        <div class="large-12 columns">
+          <div class="row">
+            <div class="large-3 columns">
+              <h4 class="footer-title">Tentang Kami</h4>
+              <div class="divdott"></div>
+              <img class="botlogo" src="images/botlogo.png" alt="" />
+              <div class="footer_part_content">
+                <p>
+                  Medico Clinic menyediakan layanan kesehatan profesional dengan sistem modern yang mempermudah pendaftaran pasien, dan penjadwalan janji temu. Kami berkomitmen memberikan pelayanan medis yang cepat, aman, dan terpercaya.
+                </p>
+              </div>
+            </div>
+
+            <div class="large-3 columns">
+              <h4 class="footer-title">Kontak Kami</h4>
+              <div class="divdott"></div>
+              <div class="footer_part_content">
+                <ul class="about-info">
+                  <li>
+                    <i class="icon-home"></i><span>Jalan Pindad Malang</span>
+                  </li>
+                  <li>
+                    <i class="icon-phone"></i><span>+62 821-3215-5136</span>
+                  </li>
+                  <li>
+                    <i class="icon-envelope"></i
+                    ><a href="mailto:info@Medico.com">info@Medico.com</a>
+                  </li>
+                </ul>
+                <ul class="social-icons">
+                  <li>
+                    <a href="#"><i class="icon-pinterest"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="icon-twitter"></i></a>
+                  </li>
+                  <li>
+                    <a href="#"><i class="icon-facebook"></i></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy footer_bottom">
+        <div class="footer-part">
+          <div class="row">
+            <div class="large-10 columns copyright">
+              <p>&copy; 2025 Devinta, All Rights Reserved.</p>
+            </div>
+            <div class="large-2 columns">
+              <div id="back-to-top"><a href="#top"></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- carouFredSel plugin -->
+    <script src="plugins/carouFredSel/jquery.carouFredSel-6.2.0-packed.js"></script>
+    <script src="plugins/carouFredSel/helper-plugins/jquery.touchSwipe.min.js"></script>
+
+    <!-- Patient API Integration -->
+    <script type="text/javascript" src="js/patient-api.js"></script>
+
+    <!-- Appointment API Integration -->
+    <script type="text/javascript" src="js/appointment-api.js"></script>
+
+    <!-- Time Picker Styles -->
+    <style>
+      .timepicker-container {
+        position: relative;
+      }
+
+      .timepicker-popup {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        margin-top: 5px;
+        z-index: 1000;
+        display: none;
+        width: 280px;
+        animation: slideDown 0.3s ease-out;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .timepicker-popup.active {
+        display: block;
+      }
+
+      .timepicker-header {
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #007bff;
+      }
+
+      .timepicker-controls {
+        display: flex;
+        justify-content: space-around;
+        gap: 20px;
+      }
+
+      .timepicker-column {
+        flex: 1;
+        text-align: center;
+      }
+
+      .timepicker-column label {
+        display: block;
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      .timepicker-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 5px;
+        transition: background 0.2s;
+      }
+
+      .timepicker-btn:hover {
+        background: #0056b3;
+      }
+
+      .timepicker-value {
+        font-size: 28px;
+        font-weight: bold;
+        padding: 10px;
+        margin: 5px 0;
+        color: #333;
+      }
+
+      .timepicker-actions {
+        margin-top: 15px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .timepicker-action-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .timepicker-ok {
+        background: #28a745;
+        color: white;
+      }
+
+      .timepicker-ok:hover {
+        background: #218838;
+      }
+
+      .timepicker-cancel {
+        background: #6c757d;
+        color: white;
+      }
+
+      .timepicker-cancel:hover {
+        background: #5a6268;
+      }
+
+      #waktu-input {
+        cursor: pointer;
+      }
+    </style>
+
+    <!-- Time Picker JavaScript -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const waktuInput = document.getElementById("waktu-input");
+        if (!waktuInput) return;
+
+        // Make input readonly to prevent manual typing
+        waktuInput.setAttribute("readonly", "readonly");
+
+        // Wrap input in container
+        const container = document.createElement("div");
+        container.className = "timepicker-container";
+        waktuInput.parentNode.insertBefore(container, waktuInput);
+        container.appendChild(waktuInput);
+
+        // Create popup
+        const popup = document.createElement("div");
+        popup.className = "timepicker-popup";
+        popup.innerHTML = `
+          <div class="timepicker-header">
+            <span id="time-display">00:00</span>
+          </div>
+          <div class="timepicker-controls">
+            <div class="timepicker-column">
+              <label>JAM</label>
+              <button type="button" class="timepicker-btn" id="hour-up">▲</button>
+              <div class="timepicker-value" id="hour-value">00</div>
+              <button type="button" class="timepicker-btn" id="hour-down">▼</button>
+            </div>
+            <div style="font-size: 28px; padding-top: 45px; font-weight: bold;">:</div>
+            <div class="timepicker-column">
+              <label>MENIT</label>
+              <button type="button" class="timepicker-btn" id="minute-up">▲</button>
+              <div class="timepicker-value" id="minute-value">00</div>
+              <button type="button" class="timepicker-btn" id="minute-down">▼</button>
+            </div>
+          </div>
+          <div class="timepicker-actions">
+            <button type="button" class="timepicker-action-btn timepicker-cancel" id="time-cancel">Batal</button>
+            <button type="button" class="timepicker-action-btn timepicker-ok" id="time-ok">OK</button>
+          </div>
+        `;
+        container.appendChild(popup);
+
+        let hours = 0;
+        let minutes = 0;
+
+        const hourValue = document.getElementById("hour-value");
+        const minuteValue = document.getElementById("minute-value");
+        const timeDisplay = document.getElementById("time-display");
+
+        function pad(num) {
+          return num.toString().padStart(2, "0");
+        }
+
+        function updateDisplay() {
+          hourValue.textContent = pad(hours);
+          minuteValue.textContent = pad(minutes);
+          timeDisplay.textContent = `${pad(hours)}:${pad(minutes)}`;
+        }
+
+        function parseCurrentValue() {
+          const value = waktuInput.value;
+          if (value && value.includes(":")) {
+            const parts = value.split(":");
+            hours = parseInt(parts[0]) || 0;
+            minutes = parseInt(parts[1]) || 0;
+          } else {
+            const now = new Date();
+            hours = now.getHours();
+            minutes = now.getMinutes();
+          }
+          updateDisplay();
+        }
+
+        // Show popup
+        waktuInput.addEventListener("click", function (e) {
+          e.stopPropagation();
+          parseCurrentValue();
+          popup.classList.add("active");
+        });
+
+        // Hour controls
+        document
+          .getElementById("hour-up")
+          .addEventListener("click", function () {
+            hours = (hours + 1) % 24;
+            updateDisplay();
+          });
+
+        document
+          .getElementById("hour-down")
+          .addEventListener("click", function () {
+            hours = (hours - 1 + 24) % 24;
+            updateDisplay();
+          });
+
+        // Minute controls
+        document
+          .getElementById("minute-up")
+          .addEventListener("click", function () {
+            minutes = (minutes + 1) % 60;
+            updateDisplay();
+          });
+
+        document
+          .getElementById("minute-down")
+          .addEventListener("click", function () {
+            minutes = (minutes - 1 + 60) % 60;
+            updateDisplay();
+          });
+
+        // OK button
+        document
+          .getElementById("time-ok")
+          .addEventListener("click", function () {
+            waktuInput.value = `${pad(hours)}:${pad(minutes)}`;
+            popup.classList.remove("active");
+          });
+
+        // Cancel button
+        document
+          .getElementById("time-cancel")
+          .addEventListener("click", function () {
+            popup.classList.remove("active");
+          });
+
+        // Close popup when clicking outside
+        document.addEventListener("click", function (e) {
+          if (!container.contains(e.target)) {
+            popup.classList.remove("active");
+          }
+        });
+      });
+    </script>
+
+    <!-- Scripts Initialize -->
+    <script type="text/javascript" src="js/app-head-calls.js"></script>
+    <script type="text/javascript" src="js/jquery.nivo.slider.pack.js"></script>
+    <script type="text/javascript" src="js/datepicker.js"></script>
+    <script src="js/foundation.min.js"></script>
+    <script>
+      $(document).foundation();
+    </script>
+    <!-- Smallipop JS - Tooltips -->
+    <script
+      type="text/javascript"
+      src="plugins/smallipop/lib/contrib/prettify.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="plugins/smallipop/lib/jquery.smallipop.js"
+    ></script>
+    <script>
+      // SORT TABLE
+      function sortTable(columnIndex) {
+        let table = document.getElementById("pasienTable");
+        let switching = true;
+        let dir = "asc";
+        let switchCount = 0;
+
+        while (switching) {
+          switching = false;
+          let rows = table.rows;
+
+          for (let i = 1; i < rows.length - 1; i++) {
+            let shouldSwitch = false;
+            let x = rows[i].getElementsByTagName("TD")[columnIndex];
+            let y = rows[i + 1].getElementsByTagName("TD")[columnIndex];
+
+            if (
+              dir === "asc" &&
+              x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()
+            ) {
+              shouldSwitch = true;
+              break;
+            }
+            if (
+              dir === "desc" &&
+              x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()
+            ) {
+              shouldSwitch = true;
+              break;
+            }
+          }
+          if (shouldSwitch) {
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+            switchCount++;
+          } else {
+            if (switchCount === 0 && dir === "asc") {
+              dir = "desc";
+              switching = true;
+            }
+          }
+        }
+      }
+
+      // PAGINATION
+      let currentPage = 1;
+      const rowsPerPage = 5;
+
+      function showPage(page) {
+        let rows = document.querySelectorAll("#tableBody tr");
+        let totalPages = Math.ceil(rows.length / rowsPerPage);
+
+        rows.forEach((row, index) => {
+          row.style.display =
+            index >= (page - 1) * rowsPerPage && index < page * rowsPerPage
+              ? ""
+              : "none";
+        });
+
+        document.getElementById("prevBtn").disabled = page === 1;
+        document.getElementById("nextBtn").disabled = page === totalPages;
+      }
+
+      function nextPage() {
+        currentPage++;
+        showPage(currentPage);
+      }
+
+      function prevPage() {
+        currentPage--;
+        showPage(currentPage);
+      }
+
+      // Load page 1
+      showPage(1);
+    </script>
+    <script>
+      /*jshint jquery:true */
+      jQuery.noConflict();
+
+      jQuery(window).load(function () {
+        "use strict";
+        jQuery("#slider").nivoSlider({ controlNav: false });
+      });
+      jQuery(document).ready(function () {
+        "use strict";
+        jQuery("input.datepicker").Zebra_DatePicker();
+        // Carousel
+        jQuery("#carousel-type1").carouFredSel({
+          responsive: true,
+          width: "100%",
+          auto: false,
+          circular: false,
+          infinite: false,
+          items: { visible: { min: 1, max: 4 } },
+          scroll: {
+            items: 1,
+            pauseOnHover: true,
+          },
+          prev: {
+            button: "#prev2",
+            key: "left",
+          },
+          next: {
+            button: "#next2",
+            key: "right",
+          },
+          swipe: true,
+        });
+
+        jQuery(".work_slide ul").carouFredSel({
+          circular: false,
+          infinite: true,
+          auto: false,
+          scroll: { items: 1 },
+          items: { visible: { min: 3, max: 3 } },
+          prev: { button: "#slide_prev", key: "left" },
+          next: { button: "#slide_next", key: "right" },
+        });
+        jQuery("#testimonial_slide").carouFredSel({
+          circular: false,
+          infinite: true,
+          auto: false,
+          scroll: { items: 1 },
+          prev: { button: "#slide_prev1", key: "left" },
+          next: { button: "#slide_next1", key: "right" },
+        });
+      });
+    </script>
+    <!-- Initialize JS Plugins -->
+    <script src="js/app-bottom-calls.js"></script>
+
+    <!-- Custom notification system -->
+    <style>
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        min-width: 300px;
+        max-width: 500px;
+        background: white;
+        padding: 18px 24px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        z-index: 10000;
+        animation: slideInRight 0.4s ease-out;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .notification.success {
+        border-left: 4px solid #28a745;
+      }
+
+      .notification.error {
+        border-left: 4px solid #dc3545;
+      }
+
+      .notification.info {
+        border-left: 4px solid #17a2b8;
+      }
+
+      .notification.warning {
+        border-left: 4px solid #ffc107;
+      }
+
+      .notification-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .notification.success .notification-icon {
+        color: #28a745;
+      }
+
+      .notification.error .notification-icon {
+        color: #dc3545;
+      }
+
+      .notification-content {
+        flex: 1;
+      }
+
+      .notification-title {
+        font-weight: 700;
+        margin-bottom: 4px;
+        font-size: 16px;
+      }
+
+      .notification-message {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .notification-close {
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background 0.2s;
+      }
+
+      .notification-close:hover {
+        background: #f0f0f0;
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(100px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideOutRight {
+        from {
+          opacity: 1;
+          transform: translateX(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(100px);
+        }
+      }
+
+      .notification.hiding {
+        animation: slideOutRight 0.3s ease-in forwards;
+      }
+    </style>
+
+    <script>
+      // Custom notification system
+      function showNotification(type, title, message, duration = 4000) {
+        const notification = document.createElement("div");
+        notification.className = `notification ${type}`;
+
+        const icons = {
+          success: "icon-check-circle",
+          error: "icon-exclamation-circle",
+          info: "icon-info-circle",
+          warning: "icon-warning-sign",
+        };
+
+        notification.innerHTML = `
+          <i class="notification-icon ${icons[type] || icons.info}"></i>
+          <div class="notification-content">
+            <div class="notification-title">${title}</div>
+            <div class="notification-message">${message}</div>
+          </div>
+          <i class="notification-close icon-remove" onclick="this.parentElement.remove()"></i>
+        `;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.classList.add("hiding");
+          setTimeout(() => notification.remove(), 300);
+        }, duration);
+      }
+
+      // Override default alert for better UX (optional)
+      const originalAlert = window.alert;
+      window.customAlert = function (message) {
+        if (message.includes("berhasil") || message.includes("✓")) {
+          showNotification(
+            "success",
+            "Berhasil",
+            message.replace("✓", "").trim()
+          );
+        } else if (message.includes("Gagal") || message.includes("✗")) {
+          showNotification("error", "Gagal", message.replace("✗", "").trim());
+        } else {
+          showNotification("info", "Informasi", message);
+        }
+      };
+    </script>
+
+    <!-- End Main Wrapper -->
+  </body>
+</html>

@@ -1,0 +1,400 @@
+openapi: 3.0.3
+info:
+  title: Clinic Appointment System API
+  version: 1.0.0
+  description: |
+    A RESTful API for managing patients and appointments in a clinic.
+    - **Authentication**: Use the `/api/auth/login/` endpoint to obtain a token. Include the token in the `Authorization` header for all other requests as `Authorization: Token <your_token>`.
+    - **Response Format**: All responses follow a standard structure: `{"code": <int>, "status": "<string>", "data": <object>}`.
+
+paths:
+  /api/auth/login/:
+    post:
+      summary: User Login
+      operationId: auth_login
+      tags:
+        - Authentication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: "clinic_staff"
+                password:
+                  type: string
+                  format: password
+                  example: "securepassword123"
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: Login Successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthToken'
+        '400':
+          description: Invalid Credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/patients/:
+    get:
+      summary: List Patients
+      operationId: patients_list
+      tags:
+        - Patients
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          description: A list of patients.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Patient'
+    post:
+      summary: Create Patient
+      operationId: patients_create
+      tags:
+        - Patients
+      security:
+        - tokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientInput'
+      responses:
+        '201':
+          description: Patient created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+        '400':
+          description: Invalid input.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/patients/{id}/:
+    get:
+      summary: Retrieve Patient
+      operationId: patients_retrieve
+      tags:
+        - Patients
+      security:
+        - tokenAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: A single patient.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+    put:
+      summary: Update Patient
+      operationId: patients_update
+      tags:
+        - Patients
+      security:
+        - tokenAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatientInput'
+      responses:
+        '200':
+          description: Patient updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patient'
+    delete:
+      summary: Delete Patient
+      operationId: patients_delete
+      tags:
+        - Patients
+      security:
+        - tokenAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No Content. Patient deleted successfully.
+
+  /api/appointments/:
+    get:
+      summary: List Appointments
+      operationId: appointments_list
+      tags:
+        - Appointments
+      security:
+        - tokenAuth: []
+      responses:
+        '200':
+          description: A list of appointments.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Appointment'
+    post:
+      summary: Create Appointment
+      operationId: appointments_create
+      tags:
+        - Appointments
+      security:
+        - tokenAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentInput'
+      responses:
+        '201':
+          description: Appointment created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+
+  /api/appointments/{id}/:
+    get:
+      summary: Retrieve Appointment
+      operationId: appointments_retrieve
+      tags:
+        - Appointments
+      security:
+        - tokenAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: A single appointment.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+    put:
+      summary: Update Appointment
+      operationId: appointments_update
+      tags:
+        - Appointments
+      security:
+        - tokenAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppointmentInput'
+      responses:
+        '200':
+          description: Appointment updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appointment'
+    delete:
+      summary: Delete Appointment
+      operationId: appointments_delete
+      tags:
+        - Appointments
+      security:
+        - tokenAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No Content. Appointment deleted successfully.
+
+components:
+  securitySchemes:
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "Token-based authentication. Use the format: `Token <your_token>`"
+
+  schemas:
+    AuthToken:
+      type: object
+      properties:
+        token:
+          type: string
+          example: "9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b"
+
+    Patient:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+        birth_date:
+          type: string
+          format: date
+        gender:
+          type: string
+          enum: [Male, Female, Other]
+        phone:
+          type: string
+        address:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+
+    PatientInput:
+      type: object
+      properties:
+        name:
+          type: string
+          example: "John Doe"
+        birth_date:
+          type: string
+          format: date
+          example: "1990-01-15"
+        gender:
+          type: string
+          enum: [Male, Female, Other]
+          example: "Male"
+        phone:
+          type: string
+          example: "+1234567890"
+        address:
+          type: string
+          example: "123 Main St, Anytown, USA"
+
+    Appointment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        patient:
+          type: string
+          format: uuid
+        doctor_name:
+          type: string
+        date:
+          type: string
+          format: date
+        time:
+          type: string
+          format: time
+        status:
+          type: string
+          enum: [Scheduled, Completed, Cancelled]
+        notes:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+
+    AppointmentInput:
+      type: object
+      properties:
+        patient:
+          type: string
+          format: uuid
+          example: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        doctor_name:
+          type: string
+          example: "Dr. Smith"
+        date:
+          type: string
+          format: date
+          example: "2025-12-25"
+        time:
+          type: string
+          format: time
+          example: "10:30:00"
+        status:
+          type: string
+          enum: [Scheduled, Completed, Cancelled]
+          example: "Scheduled"
+        notes:
+          type: string
+          example: "Annual check-up"
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+        status:
+          type: string
+        data:
+          type: object
+          properties:
+            error:
+              type: array
+              items:
+                type: string
